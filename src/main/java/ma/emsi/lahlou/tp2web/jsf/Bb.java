@@ -57,7 +57,8 @@ public class Bb implements Serializable {
     public List<SelectItem> getRolesSysteme() {
         return List.of(
                 new SelectItem("Tu aides l’utilisateur à trouver les informations dont il a besoin.", "Assistant"),
-                new SelectItem("Tu traduis de l’anglais vers le français et du français vers l’anglais.",
+                new SelectItem("Traduis chaque message français en anglais et chaque message anglais en français. "
+                        + "Retourne uniquement la traduction, sans commentaire.",
                         "Traducteur Anglais-Français"),
                 new SelectItem("Tu proposes les principaux lieux à visiter dans la destination demandée.",
                         "Guide touristique")
@@ -73,12 +74,18 @@ public class Bb implements Serializable {
         }
 
         try {
+            if (conversation.isEmpty()) {
+                llmClient.setSystemRole(roleSysteme);
+            }
             reponse = llmClient.envoyerRequete(question);
             conversation.append("== Utilisateur :\n").append(question)
                     .append("\n== Serveur :\n").append(reponse).append('\n');
-        } catch (UnsupportedOperationException e) {
+        } catch (IllegalStateException e) {
             facesContext.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
                     "Client Gemini", e.getMessage()));
+        } catch (RuntimeException e) {
+            facesContext.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                    "Client Gemini", "L’appel à Gemini a échoué. Réessayez dans un instant."));
         }
     }
 
