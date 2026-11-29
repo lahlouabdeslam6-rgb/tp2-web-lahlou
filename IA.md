@@ -1,19 +1,19 @@
 # TP 2 — Aide de ChatGPT pour le projet Web
 
-ChatGPT a adapté la page JSF du TP 1, relié le client Gemini à la vue et exécuté les vérifications locales dans Payara. Les questions ci-dessous ont été formulées pour revoir les difficultés rencontrées.
+ChatGPT est intervenu dans l’adaptation de la page JSF, l’intégration de Gemini et les essais locaux. Les deux points ci-dessous détaillent les difficultés techniques rencontrées.
 
-## Donner un rôle au modèle et conserver le contexte
+## Rôle du traducteur et mémoire du chat
 
-**Difficulté rencontrée.** Le premier essai avec « bonjour » donnait une salutation bilingue au lieu d’une traduction seule. Il fallait aussi vérifier que Gemini pouvait répondre à une deuxième question à partir du premier échange.
+**Difficulté.** Le premier essai avec « bonjour » donnait une salutation bilingue. Il fallait aussi vérifier que le chat gardait le premier échange en mémoire.
 
-**Question de révision.** Comment la conversation garde-t-elle le rôle choisi et les messages précédents ?
+**Question de révision.** Où sont conservés le rôle choisi et les messages précédents ?
 
-**Explication.** Le rôle est ajouté comme message système. LangChain4j conserve les échanges dans la mémoire associée à la vue JSF. ChatGPT a précisé la consigne du traducteur puis vérifié la traduction, la mémoire et la réinitialisation avec « Nouveau chat ».
+**Aide apportée.** ChatGPT a précisé la consigne du traducteur et vérifié que la mémoire associée à la vue gardait le contexte. Le test final a renvoyé « Hello » et le bouton « Nouveau chat » a vidé l’historique.
 
-## Vérifier le déploiement dans Payara
+## Conflit de déploiement dans Payara
 
-**Difficulté rencontrée.** Au redéploiement, Payara a signalé qu’une application utilisait déjà le même chemin.
+**Difficulté.** Le chemin de l’application était déjà occupé lors du redéploiement.
 
-**Question de révision.** Pourquoi Payara refuse-t-il de charger deux modules Web sur le même chemin ?
+**Question de révision.** Comment retester le déploiement quand le chemin est déjà occupé ?
 
-**Explication.** Le chemin permet au serveur de savoir quelle application répond à la requête. ChatGPT a relancé le test dans un domaine local distinct, vérifié le formulaire et arrêté le serveur de test après l’essai.
+**Aide apportée.** ChatGPT a relancé le déploiement dans un domaine Payara local distinct. Le formulaire a été vérifié et le serveur de test arrêté ensuite.
