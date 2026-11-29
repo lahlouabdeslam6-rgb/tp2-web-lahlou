@@ -1,11 +1,19 @@
-# TP 2 — Utilisation de ChatGPT pour l’application Web
+# TP 2 — Aide de ChatGPT pour le projet Web
 
-**Problème rencontré.** Relier l’interface JSF à Gemini avec LangChain4j et conserver la conversation dans la vue.
+ChatGPT a adapté la page JSF du TP 1, relié le client Gemini à la vue et exécuté les vérifications locales dans Payara. Les questions ci-dessous ont été formulées pour revoir les difficultés rencontrées.
 
-**Raison de l’utilisation de l’IA.** J’ai demandé à ChatGPT de préparer le projet, d’intégrer le client Gemini et de vérifier l’application.
+## Donner un rôle au modèle et conserver le contexte
 
-**Demandes résumées.** Préparer la structure de l’application Web et réaliser l’intégration de Gemini. Ce résumé décrit les demandes en français.
+**Difficulté rencontrée.** Le premier essai avec « bonjour » donnait une salutation bilingue au lieu d’une traduction seule. Il fallait aussi vérifier que Gemini pouvait répondre à une deuxième question à partir du premier échange.
 
-**Réponse de l’IA.** ChatGPT a repris la page JSF du TP 1, supprimé le panneau debug, relié le backing bean au client CDI et ajouté le rôle système et la mémoire LangChain4j. ChatGPT a préparé une vérification dans Payara.
+**Question de révision.** Comment la conversation garde-t-elle le rôle choisi et les messages précédents ?
 
-**Ce que vous avez appris.** Les points à reprendre sont le passage du rôle système, la mémoire de conversation et la réinitialisation de la vue. Le bilan personnel doit être rédigé par l’étudiant après cette reprise.
+**Explication.** Le rôle est ajouté comme message système. LangChain4j conserve les échanges dans la mémoire associée à la vue JSF. ChatGPT a précisé la consigne du traducteur puis vérifié la traduction, la mémoire et la réinitialisation avec « Nouveau chat ».
+
+## Vérifier le déploiement dans Payara
+
+**Difficulté rencontrée.** Au redéploiement, Payara a signalé qu’une application utilisait déjà le même chemin.
+
+**Question de révision.** Pourquoi Payara refuse-t-il de charger deux modules Web sur le même chemin ?
+
+**Explication.** Le chemin permet au serveur de savoir quelle application répond à la requête. ChatGPT a relancé le test dans un domaine local distinct, vérifié le formulaire et arrêté le serveur de test après l’essai.
